@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinearAsociatorCA.Vistas.F_Aprendizaje"
+             Title="Fase Aprendizaje" BackgroundColor="Black"
+             BindingContext="{Binding Source={RelativeSource Self}}">
+    
+    <Grid ColumnDefinitions="*,*,*">
+        <Grid RowDefinitions="5*,*" Margin="5">
+            
+            <Grid RowDefinitions="50,50,*" Grid.Row="0">
+                <Label Text="Tamaño de Y: " Grid.Row="0" HorizontalOptions="Start" VerticalOptions="End"/>
+                <Entry Placeholder="5" Grid.Row="1" x:Name="tam_y" IsReadOnly="{Binding can_Show}"/>
+            </Grid>
+            
+            <Button Text="Bloquear" Clicked="on_LockClicked" Grid.Row="1"/>
+
+        </Grid>
+
+        <Grid RowDefinitions="5*,*" Grid.Column="1" Margin="5" IsVisible="{Binding can_Show}">
+            
+            <Grid RowDefinitions="50,*" Grid.Row="0">
+                <Grid ColumnDefinitions="*,3*">
+                    <Label Text="Y: " Grid.Column="0" VerticalOptions="Center" HorizontalOptions="End"/>
+                    <Entry Placeholder="0,0,0,0,0" Grid.Column="1" x:Name="pat_y"
+                           TextChanged="on_TextChanged"  VerticalOptions="Center"
+                           HorizontalOptions="Start" />
+                </Grid>
+                <ScrollView VerticalScrollBarVisibility="Always" Grid.Row="1">
+                    <StackLayout Spacing="2" Orientation="Vertical" x:Name="pat_y_VSL" WidthRequest="70"/>
+                </ScrollView>
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="5">
+                <Button Text="Agregar patron" Clicked="on_AddPatron" Grid.Column="0"/>
+                <Button Text="Generar Matriz" Clicked="on_Gen_Matrix" Grid.Column="1"/>
+            </Grid>
+            
+        </Grid>
+
+        <Grid RowDefinitions="5*,*" Grid.Column="2" Margin="5" IsVisible="{Binding can_Show}">
+            
+            <ScrollView Grid.Row="0" Orientation="Both">
+                <Label Text="{Binding Matrix}"  TextColor="White" />
+            </ScrollView>
+            
+            <Button Text="Recuperar patrones" Clicked="on_Rec_Patr" Grid.Row="1"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>
